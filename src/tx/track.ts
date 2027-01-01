@@ -33,6 +33,11 @@ export interface Submitted {
   sendStatus: rpc.Api.SendTransactionStatus | "no-answer";
   /** Unix seconds after which the transaction can no longer be included. 0 if unbounded. */
   expiresAt: number;
+  /**
+   * Unix seconds of the first send. The transaction cannot have been included before this.
+   * Keep it with the hash: `lookup` needs it, and so does any later send of the same XDR.
+   */
+  firstSentAt: number;
   detail?: string;
 }
 
@@ -43,6 +48,11 @@ export interface SubmitInput {
   networkPassphrase: string;
   /** How long to wait for the send answer before reporting Unknown. Default 10 s. */
   sendTimeoutMs?: number;
+  /**
+   * Set this when the same signed transaction was sent before: the `firstSentAt` from that
+   * send, or 0 if it was lost. Leaving it out says this is the first send.
+   */
+  firstSentAt?: number;
 }
 
 function hexHash(tx: Transaction): string {
@@ -59,6 +69,18 @@ function withTimeout<T>(promise: Promise<T>, ms: number, clock: Clock): Promise<
 }
 
 /**
+ * Rejections that an already included transaction also produces when it is sent again: its
+ * sequence number is used up, or its time has passed. They do not prove it never ran.
+ */
+const MAY_HAVE_RUN: ReadonlySet<string> = new Set(["txBadSeq", "txTooLate"]);
+
+/** The time as a number, or 0 when it is missing or not positive. */
+function knownTime(time: unknown): number {
+  const value = Number(time);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/**
  * Sends a signed transaction exactly once and returns its hash as soon as the server
  * answers. A timeout or lost connection gives `Unknown` with the hash: call `lookup`.
  */
@@ -70,6 +92,10 @@ export async function submitOnce(input: SubmitInput): Promise<Submitted> {
   if (tx.signatures.length === 0) throw new Error("The transaction is not signed.");
   const hash = hexHash(tx);
   const expiry = expiresAt(tx);
+  const isRepeat = input.firstSentAt !== undefined;
+  const now = knownTime(clock.now());
+  // A repeat send whose first time is not known stays 0, so absence never counts as Failed.
+  const sentAt = isRepeat ? Math.min(knownTime(input.firstSentAt), now) : now;
   const sending = input.rpc.sendTransaction(tx);
   // Never let a rejected promise go unobserved if the timeout wins the race.
   sending.catch(() => undefined);
@@ -82,31 +108,40 @@ export async function submitOnce(input: SubmitInput): Promise<Submitted> {
       state: "Unknown",
       sendStatus: "no-answer",
       expiresAt: expiry,
+      firstSentAt: sentAt,
       detail: error instanceof Error ? error.message : "Connection lost while sending.",
     };
   }
   if (answer === "timeout") {
-    return { hash, state: "Unknown", sendStatus: "no-answer", expiresAt: expiry };
+    return {
+      hash,
+      state: "Unknown",
+      sendStatus: "no-answer",
+      expiresAt: expiry,
+      firstSentAt: sentAt,
+    };
   }
+  // The local clock may run ahead. The network's own time is a second upper limit.
+  const networkTime = knownTime(answer.latestLedgerCloseTime);
+  const firstSentAt = networkTime === 0 ? sentAt : Math.min(sentAt, networkTime);
+  const common = { hash, sendStatus: answer.status, expiresAt: expiry, firstSentAt };
   switch (answer.status) {
     case "PENDING":
-      return { hash, state: "Submitted", sendStatus: answer.status, expiresAt: expiry };
+      return { ...common, state: "Submitted" };
     case "DUPLICATE":
       // Already in the queue from an earlier send: the same transaction cannot run twice.
-      return { hash, state: "Submitted", sendStatus: answer.status, expiresAt: expiry };
-    case "ERROR":
-      return {
-        hash,
-        state: "Failed",
-        sendStatus: answer.status,
-        expiresAt: expiry,
-        detail: answer.errorResult?.result.type ?? "rejected",
-      };
+      return { ...common, state: "Submitted" };
+    case "ERROR": {
+      // This send was rejected, but an earlier send of the same transaction may have run.
+      const detail = answer.errorResult?.result.type ?? "rejected";
+      const mayHaveRun = isRepeat || MAY_HAVE_RUN.has(detail);
+      return { ...common, state: mayHaveRun ? "Unknown" : "Failed", detail };
+    }
     case "TRY_AGAIN_LATER":
       // Not accepted now. It is not resent here; the person decides after a lookup.
-      return { hash, state: "Unknown", sendStatus: answer.status, expiresAt: expiry };
+      return { ...common, state: "Unknown" };
     default:
-      return { hash, state: "Unknown", sendStatus: answer.status, expiresAt: expiry };
+      return { ...common, state: "Unknown" };
   }
 }
 
@@ -123,7 +158,12 @@ export interface LookupInput {
   hash: string;
   /** From `submitOnce`. 0 means the transaction never expires, so it can never be Failed by absence. */
   expiresAt: number;
-  /** Seconds after expiry before an absent transaction is called Failed. Default 60. */
+  /** From `submitOnce`. 0 means not known, so it can never be Failed by absence. */
+  firstSentAt: number;
+  /**
+   * Seconds after expiry before an absent transaction is called Failed, and before the
+   * first send that the server's history must reach. Default 60.
+   */
   expiryMarginSecs?: number;
 }
 
@@ -170,9 +210,12 @@ export async function lookup(input: LookupInput): Promise<Lookup> {
       if (!expired) {
         return { state: "Unknown", detail: "Not found yet. It may still be included." };
       }
-      // The server only knows transactions back to oldestLedger. If that is after the
-      // transaction could have been included, absence proves nothing.
-      if (response.oldestLedgerCloseTime > input.expiresAt - margin) {
+      // The server only knows transactions back to oldestLedger. The transaction could have
+      // been included at any time from the first send, so history must reach back to then.
+      // Otherwise absence proves nothing. A missing or invalid time also fails this test.
+      const coversSend =
+        input.firstSentAt > 0 && response.oldestLedgerCloseTime <= input.firstSentAt - margin;
+      if (!coversSend) {
         return {
           state: "Unknown",
           detail:
@@ -201,7 +244,7 @@ export interface TrackInput extends LookupInput {
  */
 export async function track(input: TrackInput): Promise<Lookup> {
   const clock = input.clock ?? systemClock;
-  const deadline = Date.now() + (input.timeoutMs ?? 60_000);
+  const deadline = clock.now() * 1000 + (input.timeoutMs ?? 60_000);
   const interval = input.intervalMs ?? 2_000;
   let last: Lookup = { state: "Unknown", detail: "Not looked up yet." };
   let lastState: TxState = "Submitted";
@@ -212,7 +255,7 @@ export async function track(input: TrackInput): Promise<Lookup> {
       input.onChange?.(last.state);
     }
     if (last.state !== "Unknown") return last;
-    if (Date.now() >= deadline) return last;
+    if (clock.now() * 1000 >= deadline) return last;
     await clock.sleep(interval);
   }
 }
