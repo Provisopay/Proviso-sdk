@@ -3,6 +3,7 @@ import {
   BASE_FEE,
   Operation,
   rpc,
+  SorobanDataBuilder,
   type Transaction,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
@@ -106,9 +107,13 @@ export function buildRestoreTx(
   opts: { fee?: string; timeoutSecs?: number } = {},
 ): Transaction {
   const preamble = simulation.restorePreamble;
-  const totalFee = BigInt(preamble.minResourceFee) + BigInt(opts.fee ?? BASE_FEE);
-  return new TransactionBuilder(account, { fee: totalFee.toString(), networkPassphrase })
-    .setSorobanData(preamble.transactionData.build())
+  // The builder adds the data's resource fee to `fee`, so `fee` is the inclusion fee alone.
+  // The resource fee is set to the amount the person was shown in `estimateRestore`.
+  const sorobanData = new SorobanDataBuilder(preamble.transactionData.build())
+    .setResourceFee(preamble.minResourceFee)
+    .build();
+  return new TransactionBuilder(account, { fee: opts.fee ?? BASE_FEE, networkPassphrase })
+    .setSorobanData(sorobanData)
     .addOperation(Operation.restoreFootprint({}))
     .setTimeout(opts.timeoutSecs ?? 300)
     .build();

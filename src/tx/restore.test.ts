@@ -24,7 +24,7 @@ const SDK_VERSION = "17.5.0";
 const SOURCE = Keypair.random().publicKey();
 const CONTRACT = "CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE";
 
-function footprint(readWrite: xdr.LedgerKey[]): string {
+function footprint(readWrite: xdr.LedgerKey[], resourceFee: bigint): string {
   return new xdr.SorobanTransactionData({
     ext: xdr.SorobanTransactionDataExt.v0(),
     resources: new xdr.SorobanResources({
@@ -33,7 +33,7 @@ function footprint(readWrite: xdr.LedgerKey[]): string {
       diskReadBytes: 0,
       writeBytes: 0,
     }),
-    resourceFee: 0n,
+    resourceFee,
   }).toXdr("base64");
 }
 
@@ -50,7 +50,7 @@ const contractKey = xdr.LedgerKey.contractData(
 const rawSuccess: rpc.Api.RawSimulateTransactionResponse = {
   id: "1",
   latestLedger: 500,
-  transactionData: footprint([]),
+  transactionData: footprint([], 1000n),
   minResourceFee: "1000",
   results: [{ auth: [], xdr: xdr.ScVal.scvU32(7).toXdr("base64") }],
 };
@@ -59,7 +59,7 @@ const rawRestore: rpc.Api.RawSimulateTransactionResponse = {
   ...rawSuccess,
   restorePreamble: {
     minResourceFee: "2500",
-    transactionData: footprint([contractKey, contractKey]),
+    transactionData: footprint([contractKey, contractKey], 2500n),
   },
 };
 
@@ -216,6 +216,32 @@ describe("restoreIfNeeded", () => {
 });
 
 describe("buildRestoreTx", () => {
+  // Regression: the Stellar SDK adds the resource fee itself, so adding it here as well made
+  // the person sign for more than they were shown.
+  it.each([
+    ["matches", 2500n],
+    ["is missing", 0n],
+    ["is higher", 9000n],
+  ])("signs exactly the fee that was shown when the data's own fee %s", (_name, dataFee) => {
+    const sim = parse({
+      ...rawSuccess,
+      restorePreamble: {
+        minResourceFee: "2500",
+        transactionData: footprint([contractKey], dataFee),
+      },
+    });
+    if (!needsRestore(sim)) throw new Error("fixture must need restore");
+    const shown = estimateRestore(sim, "250");
+    const tx = buildRestoreTx(new Account(SOURCE, "5"), sim, Networks.TESTNET, { fee: "250" });
+    expect(BigInt(tx.fee)).toBe(shown.resourceFee + shown.inclusionFee);
+    const envelope = tx.toEnvelope();
+    if (envelope.type !== "envelopeTypeTx") throw new Error("unexpected envelope");
+    const ext = envelope.value.tx.ext;
+    expect(ext.type === "sorobanData" && ext.value.resourceFee).toBe(shown.resourceFee);
+    // The simulation the caller holds is left as it was.
+    expect(sim.restorePreamble.transactionData.build().resourceFee).toBe(dataFee);
+  });
+
   it("builds an unsigned restoreFootprint transaction with the preamble's footprint and fee", () => {
     const sim = parse(rawRestore);
     if (!needsRestore(sim)) throw new Error("fixture must need restore");
