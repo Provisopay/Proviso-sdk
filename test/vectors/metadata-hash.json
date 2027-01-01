@@ -1,0 +1,210 @@
+[
+  {
+    "name": "minimal",
+    "note": "Empty title is allowed; empty lists and notes serialize as [] and \"\".",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Office chairs",
+      "lines": [],
+      "notes": "",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "173695dfaacefd77ff858390ea6fcbb8076d784e03588f6c22ca07a831bdf66d"
+  },
+  {
+    "name": "one-line",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Office chairs",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "e779fb561fdc8acdf246d55c24e1c12a84eb31d9d99b84379256dd00030f671f"
+  },
+  {
+    "name": "reordered-keys",
+    "note": "Same details as one-line with keys in another order: same canonical text and hash.",
+    "input": {
+      "documents": [],
+      "notes": "",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "title": "Office chairs",
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "version": 1
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "e779fb561fdc8acdf246d55c24e1c12a84eb31d9d99b84379256dd00030f671f"
+  },
+  {
+    "name": "documents",
+    "note": "Document order matters: it is a list.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Office chairs",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "",
+      "documents": [
+        {
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "canonical": "{\"documents\":[{\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},{\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "423d8bd843b93fcf9cdc0d32d4ddc4742f72106a4931f44eb82915a4834d54b6"
+  },
+  {
+    "name": "accents-precomposed",
+    "note": "U+00E9.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Café",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Café\",\"version\":1}",
+    "sha256": "ca7d8b21dfcc5ffbaa2cdf66ff21796118136baa9fcebfd8daeeed79a3f280bf"
+  },
+  {
+    "name": "accents-decomposed",
+    "note": "e plus U+0301: looks the same, different hash. No normalization.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Café",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Café\",\"version\":1}",
+    "sha256": "e915b8c7f1aaf881c24b46d319bed01672c2a199bb0d2d946c3d80830e8e1f49"
+  },
+  {
+    "name": "emoji-and-escapes",
+    "note": "JSON escapes as JSON.stringify writes them: \\n \\t \\\" \\\\ \\u0001; emoji unescaped as UTF-8.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Desk 💼 \"quoted\" back\\slash",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "line1\nline2\ttab \u0001 control",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"line1\\nline2\\ttab \\u0001 control\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Desk 💼 \\\"quoted\\\" back\\\\slash\",\"version\":1}",
+    "sha256": "caea29b06136c340cd151141cfbd2d9eed7fd5a58e541749d22812c284f20dec"
+  },
+  {
+    "name": "ten-lines",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Office chairs",
+      "lines": [
+        {
+          "description": "Line 1"
+        },
+        {
+          "description": "Line 2"
+        },
+        {
+          "description": "Line 3"
+        },
+        {
+          "description": "Line 4"
+        },
+        {
+          "description": "Line 5"
+        },
+        {
+          "description": "Line 6"
+        },
+        {
+          "description": "Line 7"
+        },
+        {
+          "description": "Line 8"
+        },
+        {
+          "description": "Line 9"
+        },
+        {
+          "description": "Line 10"
+        }
+      ],
+      "notes": "Deliver to loading bay",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Line 1\"},{\"description\":\"Line 2\"},{\"description\":\"Line 3\"},{\"description\":\"Line 4\"},{\"description\":\"Line 5\"},{\"description\":\"Line 6\"},{\"description\":\"Line 7\"},{\"description\":\"Line 8\"},{\"description\":\"Line 9\"},{\"description\":\"Line 10\"}],\"notes\":\"Deliver to loading bay\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "58ea2af5d7f5b61bd6a7cb4355d1fb0c9f4da19e7dcdb490e7fe7bd90892a514"
+  },
+  {
+    "name": "notes-only-change",
+    "note": "Differs from one-line by one character.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Office chairs",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "x",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"x\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Office chairs\",\"version\":1}",
+    "sha256": "8ce4a6e197383304df6cffba7e05459ea4ec907fba1f3063c2ba8b13c8ebce6e"
+  },
+  {
+    "name": "unicode-sort",
+    "note": "Non-ASCII text stays as UTF-8, never \\u-escaped.",
+    "input": {
+      "version": 1,
+      "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "title": "Zebra é 中文 عربي",
+      "lines": [
+        {
+          "description": "Chair, black"
+        }
+      ],
+      "notes": "",
+      "documents": []
+    },
+    "canonical": "{\"documents\":[],\"lines\":[{\"description\":\"Chair, black\"}],\"notes\":\"\",\"salt\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"title\":\"Zebra é 中文 عربي\",\"version\":1}",
+    "sha256": "f7942df1158ec7d1062a5cbea38e0d6c07320219702455f4ba78d2c4e5003772"
+  }
+]
