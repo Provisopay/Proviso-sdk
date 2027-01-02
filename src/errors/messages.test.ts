@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ERROR_NAMES } from "../generated/org.ts";
 import { ProvisoError } from "./index.ts";
 import { ERROR_TEXT, errorFor, isKnownError, KNOWN_ERROR_CODES } from "./messages.ts";
 
@@ -11,6 +12,7 @@ const ERRORS_RS: Record<number, string> = {
   2: "RoleConflict",
   3: "LastAdmin",
   4: "InvalidRoles",
+  5: "NotInitialized",
   20: "InvalidAmount",
   21: "InvalidLines",
   22: "InvalidTime",
@@ -73,6 +75,13 @@ describe("error text table", () => {
       expect(text, `error ${code} (${name}) is missing`).toBeDefined();
       expect(text?.name, `error ${code}`).toBe(name);
     }
+  });
+
+  it("matches the generated spec table number for number", () => {
+    const fromSpec = Object.fromEntries(
+      Object.entries(ERROR_NAMES).map(([code, name]) => [Number(code), name]),
+    );
+    expect(ERRORS_RS).toEqual(fromSpec);
   });
 
   it("has no extra numbers that errors.rs does not define", () => {
@@ -163,7 +172,7 @@ describe("errorFor", () => {
   });
 
   it("falls back safely for unknown numbers and keeps the number", () => {
-    for (const code of [0, 5, 19, 99, 255, 1000]) {
+    for (const code of [0, 6, 19, 99, 255, 1000]) {
       const error = errorFor(code);
       expect(error).toBeInstanceOf(ProvisoError);
       expect(error.code).toBe(code);
