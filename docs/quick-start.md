@@ -115,6 +115,7 @@ Runs lint, type checks, the generated-bindings check and every test, which is wh
 |---|---|---|
 | `ERR_PNPM_UNSUPPORTED_ENGINE` or `engines` warning | Node older than 22 | Install Node 22 or later |
 | `Could not fund G... on testnet` | Friendbot rate-limits, or testnet is down | Wait a minute and run again; check [status.stellar.org](https://status.stellar.org) |
+| `pnpm check` fails with formatting errors on Windows | Git converted line endings to CRLF in a clone made before `.gitattributes` existed | Run `git add --renormalize . && git checkout -- .` or clone again |
 | `ENOENT ... proviso_org.wasm` | `ORG_WASM` does not point at the built contract | Build it in Proviso-contracts or set `ORG_WASM` |
 | Everything on testnet disappeared | Testnet is reset every few months ([Stellar docs](https://developers.stellar.org/docs/learn/fundamentals/networks#testnet)) | Run the script again; it deploys fresh each time |
 | `UnknownOutcomeError` with a hash | No answer from the network | Look the hash up; do not rerun blindly, the first send may have worked |

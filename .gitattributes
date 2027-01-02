@@ -1,0 +1,4 @@
+# Check out every text file with LF so biome and the secret scan see the same bytes on every OS.
+* text=auto eol=lf
+*.wasm binary
+*.png binary
