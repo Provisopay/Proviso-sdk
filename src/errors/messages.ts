@@ -47,6 +47,12 @@ export const ERROR_TEXT: Readonly<Record<number, ErrorText>> = Object.freeze({
     message: "These roles are not a combination the organization allows.",
     nextStep: "Choose from Admin, Finance, Requester, Approver and Receiver, and try again.",
   },
+  5: {
+    name: "NotInitialized",
+    message: "This contract has no organization set up, so nothing can be read or done on it.",
+    nextStep:
+      "Check the contract address. A Proviso organization contract is set up the moment it is deployed, so this is not one.",
+  },
 
   // Input
   20: {

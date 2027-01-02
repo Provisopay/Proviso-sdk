@@ -1,0 +1,1027 @@
+{
+  "note": "Whole USDC, shared with the SDK mock. Steps follow stepFormat and are replayed by scripts/check-scenarios.py. Expected values come from PRD.md appendix A and must not change.",
+  "stepFormat": {
+    "summary": "One step is one contract call. Steps run in order from start. A step without expectError must succeed; a step with it must fail with that error and change nothing.",
+    "actor": "Who signs: finance, requester, approver1, approver2, receiver, seller, arbiter or admin. Members hold the role their name says. seller and arbiter are parties on the order, not members. Every order names receiver, seller and arbiter.",
+    "action": "A public function name from contracts/org/src/lib.rs.",
+    "args": "Inputs by name. po is the order number, 1 for the first submit_po in the scenario. lines defaults to start.lines. claimed and accepted hold one whole number per line. amount is whole USDC. deadlineDays counts from now. member and roles name a member and its role list. payout names the new payout account.",
+    "expectError": "Optional. An error name from contracts/org/src/errors.rs.",
+    "at": "Optional time move applied before the call and kept even if the call fails. after: inspection_window, contest_window or delivery_deadline, or a list of them. before: delivery_deadline asserts the deadline has not passed. An expired contest window makes the delivery Final without a transaction.",
+    "transferFails": "Optional, true only for a paying call whose token transfer fails. The call must otherwise be valid; the whole transaction reverts and nothing changes.",
+    "note": "Optional. Why the step is there.",
+    "rules": "Final approval reserves the total. Payment moves reserved to spent. Leaving Approved or Active returns the unpaid amount to the budget. An order closes by itself when every line is fully accepted. Finance closes only after the deadline with nothing unresolved. No delivery after the deadline.",
+    "example": {
+      "actor": "receiver",
+      "action": "review_delivery",
+      "args": {
+        "po": 1,
+        "accepted": [
+          8
+        ]
+      }
+    }
+  },
+  "start": {
+    "allocated": 1000,
+    "lines": [
+      {
+        "quantity": 10,
+        "unitPrice": 50
+      }
+    ],
+    "tiers": [
+      {
+        "maxAmount": 2000,
+        "approvals": 2
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "All 10 accepted",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          },
+          "note": "Final approval reserves 500."
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "note": "Pays 500. Every line is accepted, so the order closes."
+        }
+      ],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "8 of 10 accepted, then closed after the deadline",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              8
+            ]
+          },
+          "note": "Pays 400. Two items stay contestable."
+        },
+        {
+          "actor": "finance",
+          "action": "close_po",
+          "args": {
+            "po": 1
+          },
+          "at": {
+            "after": [
+              "contest_window",
+              "delivery_deadline"
+            ]
+          },
+          "note": "Not contested. Closing returns 100 to the budget."
+        }
+      ],
+      "expect": {
+        "available": 600,
+        "reserved": 0,
+        "spent": 400,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "Two deliveries: 4, then 6",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              4
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              4
+            ]
+          },
+          "note": "Pays 200."
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              6
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              6
+            ]
+          },
+          "note": "Pays 300. Every line is accepted, so the order closes."
+        }
+      ],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "All rejected, not contested, then closed",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              0
+            ]
+          },
+          "note": "Pays nothing. All ten items are contestable."
+        },
+        {
+          "actor": "finance",
+          "action": "close_po",
+          "args": {
+            "po": 1
+          },
+          "at": {
+            "after": [
+              "contest_window",
+              "delivery_deadline"
+            ]
+          },
+          "note": "Closing returns the whole 500."
+        }
+      ],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "8 accepted, contested, arbiter decides 9, then closed",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              8
+            ]
+          },
+          "note": "Pays 400."
+        },
+        {
+          "actor": "seller",
+          "action": "escalate",
+          "args": {
+            "po": 1
+          },
+          "note": "Contested inside the contest window."
+        },
+        {
+          "actor": "arbiter",
+          "action": "resolve",
+          "args": {
+            "po": 1,
+            "accepted": [
+              9
+            ]
+          },
+          "note": "Pays only the increase, 50."
+        },
+        {
+          "actor": "finance",
+          "action": "close_po",
+          "args": {
+            "po": 1
+          },
+          "at": {
+            "after": "delivery_deadline"
+          },
+          "note": "Closing returns the last 50."
+        }
+      ],
+      "expect": {
+        "available": 550,
+        "reserved": 0,
+        "spent": 450,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "Receiver silent, escalated, arbiter decides 10",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "escalate",
+          "args": {
+            "po": 1
+          },
+          "at": {
+            "after": "inspection_window"
+          },
+          "note": "The receiver never reviewed. Nothing is paid by silence."
+        },
+        {
+          "actor": "arbiter",
+          "action": "resolve",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "note": "Pays 500. Every line is accepted, so the order closes."
+        }
+      ],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "Order for 1,200 exceeds the budget",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {
+            "lines": [
+              {
+                "quantity": 10,
+                "unitPrice": 120
+              }
+            ]
+          },
+          "note": "1,200 is inside the top tier of 2,000, so submission succeeds."
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          },
+          "expectError": "InsufficientBudget",
+          "note": "PRD S07 says the final approval fails, so the error is InsufficientBudget, not AboveTopTier. The budget has 1,000 available."
+        }
+      ],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Pending"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "Orders for 600 and 500 compete",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {
+            "lines": [
+              {
+                "quantity": 12,
+                "unitPrice": 50
+              }
+            ]
+          },
+          "note": "Order 1 for 600."
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          },
+          "note": "Reserves 600. 400 stays available."
+        },
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {},
+          "note": "Order 2 for 500."
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 2
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 2
+          },
+          "expectError": "InsufficientBudget",
+          "note": "Only 400 is available. Order 2 stays Pending."
+        }
+      ],
+      "expect": {
+        "available": 400,
+        "reserved": 600,
+        "spent": 0,
+        "orderStatus": "Approved"
+      }
+    },
+    {
+      "id": "S09",
+      "title": "Seller declines",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "decline_po",
+          "args": {
+            "po": 1
+          },
+          "note": "Approved to Cancelled. The 500 returns to the budget."
+        }
+      ],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Cancelled"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Late delivery refused, deadline extended, 10 accepted",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          },
+          "at": {
+            "after": "delivery_deadline"
+          },
+          "expectError": "DeadlinePassed",
+          "note": "No new delivery after the deadline."
+        },
+        {
+          "actor": "finance",
+          "action": "extend_deadline",
+          "args": {
+            "po": 1,
+            "deadlineDays": 30
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          },
+          "at": {
+            "before": "delivery_deadline"
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "note": "Pays 500. Every line is accepted, so the order closes."
+        }
+      ],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Seller stops after 4 accepted",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              4
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              4
+            ]
+          },
+          "note": "Pays 200."
+        },
+        {
+          "actor": "seller",
+          "action": "seller_close",
+          "args": {
+            "po": 1
+          },
+          "note": "The seller gives up the rest. 300 returns to the budget."
+        }
+      ],
+      "expect": {
+        "available": 800,
+        "reserved": 0,
+        "spent": 200,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Payout cannot receive USDC, then fixed, 10 accepted",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "transferFails": true,
+          "note": "The payout account has no USDC trustline. The transfer fails, the review reverts and the delivery stays Submitted."
+        },
+        {
+          "actor": "seller",
+          "action": "set_payout",
+          "args": {
+            "po": 1,
+            "payout": "seller_payout"
+          },
+          "note": "An account that can receive USDC."
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "note": "Retry. Pays 500. Every line is accepted, so the order closes."
+        }
+      ],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "All accepted, then 100 refunded",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          }
+        },
+        {
+          "actor": "receiver",
+          "action": "review_delivery",
+          "args": {
+            "po": 1,
+            "accepted": [
+              10
+            ]
+          },
+          "note": "S01: pays 500 and closes the order."
+        },
+        {
+          "actor": "seller",
+          "action": "refund",
+          "args": {
+            "po": 1,
+            "amount": 100
+          },
+          "note": "Allowed after closing. Spent falls to 400 and the budget gets 100 back. The order stays Closed."
+        }
+      ],
+      "expect": {
+        "available": 600,
+        "reserved": 0,
+        "spent": 400,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Requester tries to approve own order",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "admin",
+          "action": "set_member",
+          "args": {
+            "member": "requester",
+            "roles": [
+              "Requester",
+              "Approver"
+            ]
+          },
+          "note": "Give the requester the Approver role too, so the separation rule is what blocks the next step, not a missing role."
+        },
+        {
+          "actor": "requester",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          },
+          "expectError": "RoleConflict",
+          "note": "5.2: requester and approver must differ on the same order, enforced on-chain. That separation rule is RoleConflict. NotAuthorized would only mean the caller lacks the Approver role, which the previous step rules out."
+        }
+      ],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Pending"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Fake delivery after the deadline refused, then closed",
+      "steps": [
+        {
+          "actor": "requester",
+          "action": "submit_po",
+          "args": {}
+        },
+        {
+          "actor": "approver1",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "approver2",
+          "action": "approve_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "acknowledge_po",
+          "args": {
+            "po": 1
+          }
+        },
+        {
+          "actor": "seller",
+          "action": "submit_delivery",
+          "args": {
+            "po": 1,
+            "claimed": [
+              10
+            ]
+          },
+          "at": {
+            "after": "delivery_deadline"
+          },
+          "expectError": "DeadlinePassed",
+          "note": "Nothing was delivered. The fake claim is refused, so it cannot block closing."
+        },
+        {
+          "actor": "finance",
+          "action": "close_po",
+          "args": {
+            "po": 1
+          },
+          "note": "Nothing unresolved. The whole 500 returns to the budget."
+        }
+      ],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Closed"
+      }
+    }
+  ]
+}

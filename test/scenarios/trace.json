@@ -1,0 +1,128 @@
+{
+  "S01": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":500}
+  ],
+  "S02": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":100,"spent":400,"orderStatus":"Active","delivery":{"number":1,"status":"Contestable"},"sellerGain":400},
+    {"step":7,"po":1,"result":"ok","time":2592000,"available":600,"reserved":0,"spent":400,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":400}
+  ],
+  "S03": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":300,"spent":200,"orderStatus":"Active","delivery":{"number":1,"status":"Final"},"sellerGain":200},
+    {"step":7,"po":1,"result":"ok","time":0,"available":500,"reserved":300,"spent":200,"orderStatus":"Active","delivery":{"number":2,"status":"Submitted"},"sellerGain":200},
+    {"step":8,"po":1,"result":"ok","time":0,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":2,"status":"Final"},"sellerGain":500}
+  ],
+  "S04": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Contestable"},"sellerGain":0},
+    {"step":7,"po":1,"result":"ok","time":2592000,"available":1000,"reserved":0,"spent":0,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":0}
+  ],
+  "S05": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":100,"spent":400,"orderStatus":"Active","delivery":{"number":1,"status":"Contestable"},"sellerGain":400},
+    {"step":7,"po":1,"result":"ok","time":0,"available":500,"reserved":100,"spent":400,"orderStatus":"Active","delivery":{"number":1,"status":"Escalated"},"sellerGain":400},
+    {"step":8,"po":1,"result":"ok","time":0,"available":500,"reserved":50,"spent":450,"orderStatus":"Active","delivery":{"number":1,"status":"Final"},"sellerGain":450},
+    {"step":9,"po":1,"result":"ok","time":2592000,"available":550,"reserved":0,"spent":450,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":450}
+  ],
+  "S06": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":604800,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Escalated"},"sellerGain":0},
+    {"step":7,"po":1,"result":"ok","time":604800,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":500}
+  ],
+  "S07": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"error:InsufficientBudget","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0}
+  ],
+  "S08": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":400,"reserved":600,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":400,"reserved":600,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":5,"po":2,"result":"ok","time":0,"available":400,"reserved":600,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":6,"po":2,"result":"error:InsufficientBudget","time":0,"available":400,"reserved":600,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0}
+  ],
+  "S09": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Cancelled","delivery":null,"sellerGain":0}
+  ],
+  "S10": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"error:DeadlinePassed","time":2592000,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":2592000,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":7,"po":1,"result":"ok","time":2592000,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":8,"po":1,"result":"ok","time":2592000,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":500}
+  ],
+  "S11": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":300,"spent":200,"orderStatus":"Active","delivery":{"number":1,"status":"Final"},"sellerGain":200},
+    {"step":7,"po":1,"result":"ok","time":0,"available":800,"reserved":0,"spent":200,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":200}
+  ],
+  "S12": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"transfer-failed","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":7,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":8,"po":1,"result":"ok","time":0,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":500}
+  ],
+  "S13": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":{"number":1,"status":"Submitted"},"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":0,"available":500,"reserved":0,"spent":500,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":500},
+    {"step":7,"po":1,"result":"ok","time":0,"available":600,"reserved":0,"spent":400,"orderStatus":"Closed","delivery":{"number":1,"status":"Final"},"sellerGain":400}
+  ],
+  "S14": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"error:RoleConflict","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0}
+  ],
+  "S15": [
+    {"step":1,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":2,"po":1,"result":"ok","time":0,"available":1000,"reserved":0,"spent":0,"orderStatus":"Pending","delivery":null,"sellerGain":0},
+    {"step":3,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Approved","delivery":null,"sellerGain":0},
+    {"step":4,"po":1,"result":"ok","time":0,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":5,"po":1,"result":"error:DeadlinePassed","time":2592000,"available":500,"reserved":500,"spent":0,"orderStatus":"Active","delivery":null,"sellerGain":0},
+    {"step":6,"po":1,"result":"ok","time":2592000,"available":1000,"reserved":0,"spent":0,"orderStatus":"Closed","delivery":null,"sellerGain":0}
+  ]
+}

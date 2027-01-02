@@ -2,14 +2,19 @@
 
 TypeScript access to [Proviso](https://github.com/Provisopay/Proviso-contracts) contracts: purchasing and budgeting on Stellar. The API and web app reach contracts only through this package.
 
-> **Status: scaffold.** Types and the client interface exist. Amounts, hashing, checks and transactions throw a "not implemented" error.
+> **Status: pre-release.** Everything below works against the contract in [Proviso-contracts#91](https://github.com/Provisopay/Proviso-contracts/pull/91). Not published to npm yet.
 
-## What it will do
+New here? Read the [quick start](docs/quick-start.md).
 
-- Build transactions for the user's own wallet to sign. It never holds a private key
-- Check that a contract and token are genuine before a seller relies on them
-- Convert amounts exactly, using `bigint` and never `number`
-- Provide an in-memory mock with the same interface, for building screens without a network
+## What it does
+
+- Builds transactions for the user's own wallet to sign. It never holds a private key
+- Reads the contract's budgets, orders and deliveries straight from the ledger
+- Sends a signed transaction exactly once and tracks it; an unknown result is looked up, never resent
+- Checks that a contract, its token, an order and a payout account are genuine before a seller relies on them
+- Converts amounts exactly, using `bigint` and never `number`
+- Provides an in-memory mock with the same interface, checked step by step against the contract's own test record
+- Decodes every contract event for the indexer
 
 | Repository | Job |
 |---|---|
@@ -32,13 +37,16 @@ pnpm setup:dev
 
 | Command | What it does |
 |---|---|
-| `pnpm check` | Everything CI runs: lint, types and tests |
+| `pnpm check` | Everything CI runs: lint, types, generated bindings and tests |
 | `pnpm test` | Tests only |
 | `pnpm format` | Fixes formatting |
+| `pnpm generate` | Rebuilds `src/generated/org.ts` from `spec/org.v1.json` |
+| `pnpm example:full-loop --mock` | The full purchase on the mock; without `--mock`, on testnet |
+| `pnpm demo` | The demo screen on `http://127.0.0.1:4173/` |
 
 ## Tests
 
-`pnpm check` passes today. One real test checks the role values. The rest are marked `todo` until the features exist.
+`pnpm check` passes. The tests include the 15 scenarios from PRD appendix A on the mock (`test/scenarios.test.ts`) and a comparison of every step with the contract's own record (`test/parity.test.ts`). See `test/scenarios/README.md`.
 
 ## Deployment
 
@@ -49,9 +57,13 @@ Not published to npm. Publishing a test version is task S-16.
 | Path | Contents |
 |---|---|
 | `src/client.ts`, `src/types.ts` | The client interface and data models |
+| `src/client/` | The real client: views from the ledger, actions as unsigned transactions |
+| `src/generated/` | Types and tables generated from `spec/org.v1.json`. Do not edit; run `pnpm generate` |
+| `src/events/` | Event decoding for the indexer |
 | `src/tx/`, `src/hash/`, `src/verify/`, `src/mock/` | Changes need maintainer approval |
 | `src/evidence/`, `src/errors/` | Open to contributors |
-| `examples/` | The full purchase and demo screen, not built yet |
+| `examples/` | The full purchase (`full-loop.ts`) and the demo screen |
+| `test/scenarios/` | The shared scenario file and the contract's trace, pinned to one contract commit |
 
 ## Environment variables
 
@@ -62,8 +74,10 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `STELLAR_NETWORK` | Network name. Use `testnet` |
 | `STELLAR_RPC_URL` | Stellar RPC server |
 | `ORG_CONTRACT_ID` | Address of an organization contract |
+| `ORG_WASM` | Path to the built contract, for `pnpm example:full-loop` |
+| `FULL_LOOP_DEADLINE_SECS` | Delivery deadline for that example, in seconds from now (default 150) |
 
-Nothing reads these yet.
+Only the full-loop example reads these.
 
 ## Contributing
 

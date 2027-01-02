@@ -2,7 +2,7 @@
   "name": "@proviso/sdk",
   "version": "0.0.0",
   "private": true,
-  "description": "Safe access to Proviso contracts. Scaffold only.",
+  "description": "Safe access to Proviso contracts: typed client, in-memory mock, seller checks and one-send transactions.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
@@ -13,12 +13,16 @@
   },
   "scripts": {
     "setup:dev": "pnpm install --frozen-lockfile",
-    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "check": "pnpm lint && pnpm typecheck && pnpm generate:check && pnpm test",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc",
     "test": "vitest run",
-    "generate": "echo 'Not built yet. See S-02 in ROADMAP.md' && exit 1"
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "example:full-loop": "node --experimental-strip-types examples/full-loop.ts",
+    "demo:build": "tsc -p examples/demo-screen/tsconfig.json",
+    "demo": "pnpm demo:build && node examples/demo-screen/serve.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"
