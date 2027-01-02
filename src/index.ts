@@ -14,7 +14,9 @@ export {
 export {
   ArchivedEntryError,
   bitsFromRoles,
+  contractErrorSource,
   createOrgClient,
+  ForeignContractError,
   type OrgClientOptions,
   type OrgRpc,
   rolesFromBits,

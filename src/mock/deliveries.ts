@@ -22,6 +22,7 @@ import {
   secsAdd,
   transferOut,
   u64,
+  u64Input,
 } from "./state.ts";
 
 // LOCKED. Task: S-04 (issue #19). Deliveries, reviews, disputes and arbiter changes.
@@ -57,6 +58,7 @@ export function payAccepted(
   const n = po.lines.length;
   if (newAccepted.length !== n || delivery.claimed.length !== n)
     fail(ERROR_CODES.InvalidQuantities);
+  for (const value of newAccepted) u64Input(value, "accepted");
   let amount = 0n;
   const lines: Line[] = [];
   for (let i = 0; i < n; i++) {
@@ -133,8 +135,7 @@ export function submitDelivery(
   let any = false;
   const accepted: bigint[] = [];
   po.lines.forEach((line, i) => {
-    const claim = claimed[i] ?? fail(ERROR_CODES.InvalidQuantities);
-    if (claim < 0n) fail(ERROR_CODES.InvalidQuantities);
+    const claim = u64Input(claimed[i] ?? fail(ERROR_CODES.InvalidQuantities), "claimed");
     const remaining = u64.sub(line.quantity, line.accepted);
     if (claim > remaining) fail(ERROR_CODES.InvalidQuantities);
     any ||= claim > 0n;

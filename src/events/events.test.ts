@@ -113,6 +113,11 @@ describe("what is refused", () => {
     reason({ ...build(EVENTS.frozen_set), topic: [xdr.ScVal.scvU32(1)] }, "not-an-org-event");
     reason(build(EVENTS.frozen_set, { version: 2 }), "unknown-version");
     reason(build(EVENTS.frozen_set, { version: 0 }), "unknown-version");
+    // A later version with different fields is "unknown version", not "bad shape".
+    reason(
+      build(EVENTS.frozen_set, { version: 2 }, ["reason", xdr.ScVal.scvU32(7)]),
+      "unknown-version",
+    );
   });
 
   it("extra, missing and wrong fields", () => {

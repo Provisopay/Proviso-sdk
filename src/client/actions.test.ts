@@ -13,7 +13,14 @@ import { ProvisoError } from "../errors/index.ts";
 import { FUNCTIONS, type OrgFunctionName } from "../generated/org.ts";
 import { BuildInputError, RestoreNeededError, RpcError, type SimulationRpc } from "../tx/build.ts";
 import type { PoInput } from "../types.ts";
-import { type ActionOptions, type Actions, buildCall, createActions } from "./actions.ts";
+import {
+  type ActionOptions,
+  type Actions,
+  buildCall,
+  contractErrorSource,
+  createActions,
+  ForeignContractError,
+} from "./actions.ts";
 import { decode, encode } from "./codec.ts";
 
 const ORG = "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM";
@@ -133,6 +140,37 @@ describe("actions build unsigned transactions", () => {
     expect((caught as ProvisoError).code).toBe(42);
     expect((caught as ProvisoError).message).toMatch(/not have enough available money/);
     expect((caught as ProvisoError).nextStep).toMatch(/Finance/);
+  });
+
+  it("an error raised by the token contract is not shown as an org error", async () => {
+    const token = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
+    const detail = `HostError: Error(Contract, #13)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:${token}, topics:[error, Error(Contract, #13)], data:["trustline entry is missing for account"]`;
+    const { rpc: r } = fakeRpc({ error: detail });
+    let caught: unknown;
+    try {
+      await createActions(options(r)).reviewDelivery(caller, 1n, [8n], "07".repeat(32));
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(ForeignContractError);
+    expect((caught as ForeignContractError).code).toBe(13);
+    expect((caught as ForeignContractError).contract).toBe(token);
+    expect((caught as ForeignContractError).nextStep).toMatch(/trustline/);
+    expect(contractErrorSource(detail)).toBe(token);
+
+    // Same number raised by the org contract itself: the org's own text.
+    const own = `HostError: Error(Contract, #2)\n   0: [Diagnostic Event] contract:${ORG}, topics:[error, Error(Contract, #2)], data:[]`;
+    await expect(
+      createActions(options(fakeRpc({ error: own }).rpc)).approvePo(caller, 1n),
+    ).rejects.toMatchObject({ name: "ProvisoError", code: 2 });
+
+    // A number the org contract does not define, with no diagnostic: still not an org error.
+    await expect(
+      createActions(options(fakeRpc({ error: "HostError: Error(Contract, #10)" }).rpc)).deposit(
+        caller,
+        5n,
+      ),
+    ).rejects.toBeInstanceOf(ForeignContractError);
   });
 
   it("other simulation outcomes pass through unchanged", async () => {

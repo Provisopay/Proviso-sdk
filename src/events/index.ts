@@ -105,6 +105,22 @@ export function decodeEvent(raw: RawEvent, contract: Address): DecodedEvent {
   if (data.type !== "scvMap") {
     throw new EventDecodeError("bad-shape", `${name} data must be a map`);
   }
+  // Version first: a later schema may change the fields, and "unknown version" is the
+  // reason the indexer should see, not "bad shape".
+  const versionEntry = (data.map ?? []).find(
+    (entry) => entry.key.type === "scvSymbol" && entry.key.sym.toString() === "version",
+  );
+  const versionValue = versionEntry?.val;
+  if (
+    versionValue !== undefined &&
+    versionValue.type === "scvU32" &&
+    versionValue.u32 !== SUPPORTED_EVENT_VERSION
+  ) {
+    throw new EventDecodeError(
+      "unknown-version",
+      `${name} has schema version ${versionValue.u32}; this SDK reads version ${SUPPORTED_EVENT_VERSION}`,
+    );
+  }
   let fields: Record<string, unknown>;
   try {
     fields = decodeFields(spec.data, data.map ?? [], `${name}.data`, name);

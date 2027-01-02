@@ -1,4 +1,5 @@
 import { rpc, xdr } from "@stellar/stellar-sdk";
+import { ProvisoError } from "../errors/index.ts";
 import { errorFor } from "../errors/messages.ts";
 import { ERROR_CODES, type SpecType } from "../generated/org.ts";
 import { RpcError } from "../tx/build.ts";
@@ -111,6 +112,9 @@ export function createViews(reader: ViewReader, contract: Address): Views {
     const storage = await instanceStorage();
     const found = storage.find((e) => e.key.toXdr("base64") === wanted);
     if (found === undefined) {
+      // The contract writes a counter only when it hands out the first id (storage.rs
+      // next_id_*), so a missing counter on a live org contract means "1".
+      if (name.startsWith("Next")) return type === "u64" ? 1n : 1;
       throw new RpcError(
         `The contract at ${contract} has no ${name}. Is it an org contract?`,
         null,
@@ -204,7 +208,16 @@ export function createViews(reader: ViewReader, contract: Address): Views {
         { udt: "Delivery" },
         `Delivery ${number} of order ${poId}`,
         ERROR_CODES.DeliveryNotFound,
-        async () => number >= 1 && number <= (await views.po(poId)).deliveryCount,
+        async () => {
+          // A delivery of an order that does not exist is a missing delivery (80), as
+          // the contract view says; only an order that exists can hide an archived one.
+          try {
+            return number >= 1 && number <= (await views.po(poId)).deliveryCount;
+          } catch (error) {
+            if (error instanceof ProvisoError) return false;
+            throw error;
+          }
+        },
       ),
     withdrawal: (withdrawalId) =>
       persistent(

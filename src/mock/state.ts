@@ -123,6 +123,24 @@ export const u64 = {
 };
 
 /** Seconds arithmetic with the contract's u64 overflow rule. */
+/** Refuses a quantity the contract's u64 cannot hold. The real client refuses it at encode time. */
+export function u64Input(value: bigint, what: string): bigint {
+  if (typeof value !== "bigint" || value < 0n || value > U64_MAX) {
+    throw new RangeError(
+      `${what} must be a whole number between 0 and 2^64-1, got ${String(value)}.`,
+    );
+  }
+  return value;
+}
+
+/** Refuses a time the contract's u64 cannot hold: not a whole, non-negative number of seconds. */
+export function timeInput(value: number, what: string): number {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new RangeError(`${what} must be a whole number of seconds, got ${String(value)}.`);
+  }
+  return value;
+}
+
 export function secsAdd(a: number, b: number): number {
   const sum = a + b;
   if (!Number.isSafeInteger(sum)) fail(OVERFLOW);

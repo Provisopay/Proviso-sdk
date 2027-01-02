@@ -32,7 +32,9 @@ import {
   type MockState,
   orderOf,
   secsAdd,
+  timeInput,
   transferIn,
+  u64Input,
 } from "./state.ts";
 
 // LOCKED. Task: S-04 (issue #18). Orders from submission to closing, and refunds.
@@ -42,6 +44,7 @@ export function totalOf(lines: readonly LineInput[]): bigint {
   if (lines.length === 0 || lines.length > MAX_LINES) fail(ERROR_CODES.InvalidLines);
   let total = 0n;
   for (const line of lines) {
+    u64Input(line.quantity, "quantity");
     if (line.quantity === 0n || line.unitPrice <= 0n) fail(ERROR_CODES.InvalidLines);
     total = i128.add(total, i128.mul(line.quantity, line.unitPrice));
   }
@@ -56,6 +59,8 @@ export function approvalsFor(tiers: readonly Tier[], total: bigint): number {
 }
 
 function validateTimes(now: number, approvalExpiresAt: number, deliveryDeadline: number): void {
+  timeInput(approvalExpiresAt, "approvalExpiresAt");
+  timeInput(deliveryDeadline, "deliveryDeadline");
   const latest = secsAdd(now, MAX_DEADLINE_SECS);
   if (
     approvalExpiresAt <= now ||
@@ -267,6 +272,7 @@ export function extendDeadline(
   requireRole(state, caller, ROLES.finance);
   const po = orderOf(state, poId);
   if (po.status !== "Approved" && po.status !== "Active") fail(ERROR_CODES.WrongPoStatus);
+  timeInput(deadline, "deadline");
   const now = clock.now();
   const latest = secsAdd(now, MAX_DEADLINE_SECS);
   if (deadline <= po.deliveryDeadline || deadline <= now || deadline > latest)

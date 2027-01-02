@@ -18,7 +18,7 @@ import {
 // contracts/org/src/treasury and budget. Every write keeps
 //   allocated = available + reserved + spent
 //   custody = unallocated + sum(available + reserved)
-// true, which test/invariants.test.ts checks after every mock call.
+// true, which test/scenarios/invariants.ts checks after every scenario step.
 
 export function deposit(state: MockState, from: Address, amount: bigint): void {
   if (state.config.frozen) fail(ERROR_CODES.Frozen);

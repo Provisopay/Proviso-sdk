@@ -28,7 +28,13 @@ export function createOrgClient(options: OrgClientOptions): OrgClient {
   return { ...views, ...actions };
 }
 
-export { type ActionOptions, type Actions, buildCall } from "./actions.ts";
+export {
+  type ActionOptions,
+  type Actions,
+  buildCall,
+  contractErrorSource,
+  ForeignContractError,
+} from "./actions.ts";
 export { CodecError, decode, encode } from "./codec.ts";
 export { bitsFromRoles, rolesFromBits } from "./convert.ts";
 export { ArchivedEntryError, type ViewReader, type Views } from "./views.ts";

@@ -242,7 +242,9 @@ describe("checkReserve", () => {
     expect(other.reserved).toBe(false);
 
     const missing = await checkReserve(input(mock, 99n, actors.seller));
-    expect(missing.checks.orderReservedForSeller.reason).toBe("could-not-read-order");
+    expect(missing.checks.orderReservedForSeller.reason).toBe("no-such-order");
+    expect(missing.checks.detailsMatchHash.reason).toBe("no-such-order");
+    expect(missing.checks.payoutCanReceive.reason).toBe("no-such-order");
     expect(missing.reserved).toBe(false);
 
     await mock.run(mock.cancelPo(actors.requester, poId));

@@ -1,6 +1,5 @@
 import { Keypair, type rpc, xdr } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
-import { ProvisoError } from "../errors/index.ts";
 import { RpcError } from "../tx/build.ts";
 import type { Budget, OrgConfig, PurchaseOrder, Treasury, Withdrawal } from "../types.ts";
 import { encode } from "./codec.ts";
@@ -175,7 +174,21 @@ describe("views read the ledger", () => {
     await expect(views.po(0n)).rejects.toMatchObject({ code: 60 });
     await expect(views.withdrawal(9n)).rejects.toMatchObject({ code: 44 });
     await expect(views.delivery(1n, 1)).rejects.toMatchObject({ code: 80 });
-    await expect(views.delivery(3n, 1)).rejects.toBeInstanceOf(ProvisoError);
+    // A delivery of an order that does not exist is a missing delivery, as on the contract.
+    await expect(views.delivery(3n, 1)).rejects.toMatchObject({ code: 80 });
+  });
+
+  it("a fresh contract that handed out no ids yet reports missing entries, not a broken contract", async () => {
+    // storage.rs writes NextPoId, NextBudgetId and NextWithdrawalId only with the first id.
+    const { reader } = fakeReader({
+      instance: { Config: instance.Config, Treasury: instance.Treasury },
+      entries: [],
+    });
+    const fresh = createViews(reader, ORG);
+    await expect(fresh.po(1n)).rejects.toMatchObject({ name: "ProvisoError", code: 60 });
+    await expect(fresh.budget(1)).rejects.toMatchObject({ code: 40 });
+    await expect(fresh.withdrawal(1n)).rejects.toMatchObject({ code: 44 });
+    await expect(fresh.delivery(1n, 1)).rejects.toMatchObject({ code: 80 });
   });
 });
 

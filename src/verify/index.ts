@@ -1,4 +1,6 @@
+import { ArchivedEntryError } from "../client/views.ts";
 import type { OrgClient } from "../client.ts";
+import { ProvisoError } from "../errors/index.ts";
 import { MetadataError, metadataHash, validateMetadata } from "../hash/index.ts";
 import type { Address, OrderMetadata, PoStatus, PurchaseOrder } from "../types.ts";
 import {
@@ -65,6 +67,25 @@ export interface ReserveCheckInput {
    * Without them the hash cannot be checked, and that check fails.
    */
   metadata?: unknown;
+}
+
+/** Why a contract read failed, in the seller's words. */
+function readFailure(what: "config" | "order", error: unknown): CheckOutcome {
+  if (error instanceof ProvisoError) {
+    return what === "order"
+      ? failed(
+          "no-such-order",
+          "There is no order with this number on this contract. Check the link with the buyer.",
+        )
+      : failed("not-an-org-contract", `${error.message} ${error.nextStep}`);
+  }
+  if (error instanceof ArchivedEntryError) {
+    return failed(
+      "archived",
+      `The ${what} entry has been archived on the ledger. Ask the buyer to restore it, then check again.`,
+    );
+  }
+  return failed(what === "order" ? "could-not-read-order" : "could-not-read-config", RPC_DOWN);
 }
 
 const RPC_DOWN =
@@ -203,8 +224,8 @@ export async function checkReserve(input: ReserveCheckInput): Promise<ReserveRep
     tokenAddress = (await input.client.config()).token;
     const result = checkToken(input.network, tokenAddress);
     knownToken = { ...tokenOutcome(result), result };
-  } catch {
-    knownToken = failed("could-not-read-config", RPC_DOWN);
+  } catch (error) {
+    knownToken = readFailure("config", error);
   }
 
   let order: PurchaseOrder | undefined;
@@ -212,18 +233,21 @@ export async function checkReserve(input: ReserveCheckInput): Promise<ReserveRep
   try {
     order = await input.client.po(input.poId);
     orderReservedForSeller = orderOutcome(order, input.seller);
-  } catch {
-    orderReservedForSeller = failed("could-not-read-order", RPC_DOWN);
+  } catch (error) {
+    orderReservedForSeller = readFailure("order", error);
   }
 
   const detailsMatchHash =
     order === undefined
-      ? failed("could-not-read-order", RPC_DOWN)
+      ? failed(orderReservedForSeller.reason, orderReservedForSeller.nextStep ?? RPC_DOWN)
       : await detailsOutcome(order, input.metadata);
 
   let payoutCanReceive: ReserveReport["checks"]["payoutCanReceive"];
   if (order === undefined) {
-    payoutCanReceive = failed("could-not-read-order", RPC_DOWN);
+    payoutCanReceive = failed(
+      orderReservedForSeller.reason,
+      orderReservedForSeller.nextStep ?? RPC_DOWN,
+    );
   } else if (knownToken.result?.status !== "known") {
     payoutCanReceive = failed(
       "unknown-token",

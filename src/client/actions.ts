@@ -1,7 +1,7 @@
 import type { xdr } from "@stellar/stellar-sdk";
 import type { TxHandle } from "../client.ts";
 import { errorFor } from "../errors/messages.ts";
-import { FUNCTIONS, type OrgFunctionName } from "../generated/org.ts";
+import { ERROR_NAMES, FUNCTIONS, type OrgFunctionName } from "../generated/org.ts";
 import {
   BuildInputError,
   type BuiltTx,
@@ -66,6 +66,10 @@ export async function buildCall<T>(
     });
   } catch (error) {
     if (error instanceof ContractSimulationError && error.code !== undefined) {
+      const source = contractErrorSource(error.detail);
+      if ((source !== undefined && source !== options.contract) || !(error.code in ERROR_NAMES)) {
+        throw new ForeignContractError(error.code, source, error.detail);
+      }
       throw errorFor(error.code);
     }
     throw error;
@@ -87,6 +91,41 @@ function sourceFor(options: ActionOptions, method: string): Address {
     throw new BuildInputError(`${method} names no caller, so the client needs a source account.`);
   }
   return options.source;
+}
+
+/**
+ * Finds which contract raised the error in a simulation diagnostic. The host reports
+ * "[Diagnostic Event] contract:C..., topics:[error, Error(Contract, #N)]" for the
+ * contract that failed, which inside an org call may be the token contract.
+ */
+export function contractErrorSource(detail: string): Address | undefined {
+  const match = /contract:(C[A-Z2-7]{55}), topics:\[error, Error\(Contract, #\d+\)\]/.exec(detail);
+  return match?.[1];
+}
+
+/**
+ * A contract the organization calls refused the action: almost always the token,
+ * when the payout or deposit account cannot send or receive it. Its numbers are not
+ * the org contract's, so they are never shown as org errors.
+ */
+export class ForeignContractError extends Error {
+  readonly code: number;
+  readonly contract: Address | undefined;
+  readonly detail: string;
+  readonly nextStep: string;
+  constructor(code: number, contract: Address | undefined, detail: string) {
+    super(
+      contract === undefined
+        ? `A contract the organization calls refused this action with error number ${code}. Nothing was sent.`
+        : `The contract ${contract} refused this action with error number ${code}. Nothing was sent.`,
+    );
+    this.name = "ForeignContractError";
+    this.code = code;
+    this.contract = contract;
+    this.detail = detail;
+    this.nextStep =
+      "If this is the token, the account paying or being paid usually lacks a trustline or the issuer's authorization. Check it with checkPayout, then try again.";
+  }
 }
 
 export interface Actions {

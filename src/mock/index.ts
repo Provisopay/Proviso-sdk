@@ -258,8 +258,7 @@ export class MockOrgClient implements OrgClient {
     );
   }
   setMember(caller: Address, member: Address, roles: Role[]) {
-    const bits = bitsFromRoles(roles);
-    return this.action("set_member", (s) => org.setMember(s, caller, member, bits));
+    return this.action("set_member", (s) => org.setMember(s, caller, member, bitsFromRoles(roles)));
   }
   setConfig(caller: Address, tiers: Tier[], inspectionSecs: number, contestSecs: number) {
     return this.action("set_config", (s) =>
