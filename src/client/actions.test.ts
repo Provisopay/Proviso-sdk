@@ -10,7 +10,7 @@ import {
 } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
 import { ProvisoError } from "../errors/index.ts";
-import { FUNCTIONS, type OrgFunctionName } from "../generated/org.ts";
+import { ERROR_NAMES, FUNCTIONS, type OrgFunctionName } from "../generated/org.ts";
 import { BuildInputError, RestoreNeededError, RpcError, type SimulationRpc } from "../tx/build.ts";
 import type { PoInput } from "../types.ts";
 import {
@@ -171,6 +171,30 @@ describe("actions build unsigned transactions", () => {
         5n,
       ),
     ).rejects.toBeInstanceOf(ForeignContractError);
+  });
+
+  it("a token error keeps its own meaning when the org contract uses the same number", async () => {
+    const token = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
+    // The Stellar asset contract numbers its errors 1 to 13.
+    const shared = Object.keys(ERROR_NAMES)
+      .map(Number)
+      .filter((code) => code <= 13);
+    expect(shared.length).toBeGreaterThan(0);
+    for (const code of shared) {
+      const from = (contract: string) =>
+        `HostError: Error(Contract, #${code})\n   0: [Diagnostic Event] contract:${contract}, topics:[error, Error(Contract, #${code})], data:[]`;
+      const call = (error: string) =>
+        createActions(options(fakeRpc({ error }).rpc)).deposit(caller, 5n);
+      await expect(call(from(token)), `token #${code}`).rejects.toMatchObject({
+        name: "ForeignContractError",
+        code,
+        contract: token,
+      });
+      await expect(call(from(ORG)), `org #${code}`).rejects.toMatchObject({
+        name: "ProvisoError",
+        code,
+      });
+    }
   });
 
   it("other simulation outcomes pass through unchanged", async () => {
