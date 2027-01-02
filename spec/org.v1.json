@@ -1,0 +1,3573 @@
+[
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::PurchaseOrder"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "budget",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::Budget"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "config",
+      "inputs": [],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::Config"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Role bits of a member. Zero when the address is not a member.",
+      "name": "member",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "member",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "refund",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "deposit",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "resolve",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "ruling_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "allocate",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "close_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "delivery",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::Delivery"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "escalate",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "treasury",
+      "inputs": [],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::Treasury"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "cancel_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "reconcile",
+      "inputs": [],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "i128",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "reject_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "submit_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "input",
+          "type": {
+            "udt": {
+              "name": "::proviso_org::types::PoInput"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u64",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "approve_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "deallocate",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "decline_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_config",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "tiers",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::proviso_org::types::Tier"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "inspection_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "contest_secs",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_frozen",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "frozen",
+          "type": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_member",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "member",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "roles",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_payout",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "payout",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "withdrawal",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "withdrawal_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "::proviso_org::types::Withdrawal"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "drop_dispute",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "seller_close",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Runs once at deployment. `admin` becomes the first member. A\\nconstructor cannot return an error, so a bad argument aborts the\\ndeployment with the matching numbered error.",
+      "name": "__constructor",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "admin",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "tiers",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::proviso_org::types::Tier"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "inspection_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "contest_secs",
+          "type": "u64"
+        }
+      ],
+      "outputs": []
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "create_budget",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "name_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "accept_arbiter",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "acknowledge_po",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "extend_deadline",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "deadline",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "propose_arbiter",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "review_delivery",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "receiver",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "review_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "submit_delivery",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "claimed",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "evidence_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "raise_acceptance",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "reassign_receiver",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "receiver",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "set_budget_active",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "approve_withdrawal",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "withdrawal_id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "request_withdrawal",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u64",
+            "error_type": {
+              "udt": {
+                "name": "::proviso_org::errors::Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Line",
+      "fields": [
+        {
+          "doc": "",
+          "name": "accepted",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "quantity",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "unit_price",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Tier",
+      "fields": [
+        {
+          "doc": "",
+          "name": "approvals",
+          "type": "u32"
+        },
+        {
+          "doc": "Highest order total this tier covers.",
+          "name": "max_amount",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Invariant: allocated == available + reserved + spent.",
+      "lib": "",
+      "name": "::proviso_org::types::Budget",
+      "fields": [
+        {
+          "doc": "",
+          "name": "active",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "allocated",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "name_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "spent",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Config",
+      "fields": [
+        {
+          "doc": "",
+          "name": "contest_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "Blocks new activity only. Never blocks settlement.",
+          "name": "frozen",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "inspection_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "Ascending by `max_amount`.",
+          "name": "tiers",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::proviso_org::types::Tier"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::PoInput",
+      "fields": [
+        {
+          "doc": "",
+          "name": "approval_expires_at",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "delivery_deadline",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "lines",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::proviso_org::types::LineInput"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "receiver",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Delivery",
+      "fields": [
+        {
+          "doc": "",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "One entry per order line, in the same order.",
+          "name": "claimed",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "contest_ends_at",
+          "type": {
+            "option": {
+              "value_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "evidence_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "inspection_ends_at",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "review_hash",
+          "type": {
+            "option": {
+              "value_type": {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "status",
+          "type": {
+            "udt": {
+              "name": "::proviso_org::types::DeliveryStatus"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::PoStatus",
+      "cases": [
+        {
+          "doc": "",
+          "name": "Pending",
+          "value": 0
+        },
+        {
+          "doc": "",
+          "name": "Approved",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "Active",
+          "value": 2
+        },
+        {
+          "doc": "",
+          "name": "Closed",
+          "value": 3
+        },
+        {
+          "doc": "",
+          "name": "Rejected",
+          "value": 4
+        },
+        {
+          "doc": "",
+          "name": "Cancelled",
+          "value": 5
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Treasury",
+      "fields": [
+        {
+          "doc": "unallocated + sum(available + reserved) over all budgets.",
+          "name": "custody",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "unallocated",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::LineInput",
+      "fields": [
+        {
+          "doc": "",
+          "name": "quantity",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "unit_price",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::Withdrawal",
+      "fields": [
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "done",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "requested_by",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::PurchaseOrder",
+      "fields": [
+        {
+          "doc": "",
+          "name": "approval_expires_at",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "approvals",
+          "type": {
+            "vec": {
+              "element_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "approvals_needed",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "contest_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "delivery_count",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "delivery_deadline",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "inspection_secs",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "lines",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::proviso_org::types::Line"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "paid",
+          "type": "i128"
+        },
+        {
+          "doc": "Starts as `seller`. Only the seller can change it.",
+          "name": "payout",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "pending_arbiter",
+          "type": {
+            "option": {
+              "value_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "receiver",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "refunded",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "requester",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "status",
+          "type": {
+            "udt": {
+              "name": "::proviso_org::types::PoStatus"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "total",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::types::DeliveryStatus",
+      "cases": [
+        {
+          "doc": "",
+          "name": "Submitted",
+          "value": 0
+        },
+        {
+          "doc": "",
+          "name": "Contestable",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "Escalated",
+          "value": 2
+        },
+        {
+          "doc": "",
+          "name": "Final",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "udt_error_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::errors::Error",
+      "cases": [
+        {
+          "doc": "The caller does not hold the role, or is not the party, this needs.",
+          "name": "NotAuthorized",
+          "value": 1
+        },
+        {
+          "doc": "Two parties of one order would be the same person, or a member.",
+          "name": "RoleConflict",
+          "value": 2
+        },
+        {
+          "doc": "The change would leave the organization with no Admin.",
+          "name": "LastAdmin",
+          "value": 3
+        },
+        {
+          "doc": "A role bit that does not exist.",
+          "name": "InvalidRoles",
+          "value": 4
+        },
+        {
+          "doc": "The contract has no configuration. Cannot happen after deployment.",
+          "name": "NotInitialized",
+          "value": 5
+        },
+        {
+          "doc": "",
+          "name": "InvalidAmount",
+          "value": 20
+        },
+        {
+          "doc": "",
+          "name": "InvalidLines",
+          "value": 21
+        },
+        {
+          "doc": "",
+          "name": "InvalidTime",
+          "value": 22
+        },
+        {
+          "doc": "",
+          "name": "InvalidTiers",
+          "value": 23
+        },
+        {
+          "doc": "",
+          "name": "InvalidWindow",
+          "value": 24
+        },
+        {
+          "doc": "",
+          "name": "InvalidAddress",
+          "value": 25
+        },
+        {
+          "doc": "",
+          "name": "Overflow",
+          "value": 26
+        },
+        {
+          "doc": "",
+          "name": "BudgetNotFound",
+          "value": 40
+        },
+        {
+          "doc": "",
+          "name": "BudgetInactive",
+          "value": 41
+        },
+        {
+          "doc": "",
+          "name": "InsufficientBudget",
+          "value": 42
+        },
+        {
+          "doc": "",
+          "name": "InsufficientUnallocated",
+          "value": 43
+        },
+        {
+          "doc": "",
+          "name": "WithdrawalNotFound",
+          "value": 44
+        },
+        {
+          "doc": "",
+          "name": "WithdrawalDone",
+          "value": 45
+        },
+        {
+          "doc": "",
+          "name": "Frozen",
+          "value": 46
+        },
+        {
+          "doc": "",
+          "name": "PoNotFound",
+          "value": 60
+        },
+        {
+          "doc": "",
+          "name": "WrongPoStatus",
+          "value": 61
+        },
+        {
+          "doc": "",
+          "name": "ApprovalExpired",
+          "value": 62
+        },
+        {
+          "doc": "",
+          "name": "AlreadyApproved",
+          "value": 63
+        },
+        {
+          "doc": "",
+          "name": "AboveTopTier",
+          "value": 64
+        },
+        {
+          "doc": "",
+          "name": "DeadlinePassed",
+          "value": 65
+        },
+        {
+          "doc": "",
+          "name": "DeadlineNotPassed",
+          "value": 66
+        },
+        {
+          "doc": "",
+          "name": "RefundTooLarge",
+          "value": 67
+        },
+        {
+          "doc": "",
+          "name": "DeliveryNotFound",
+          "value": 80
+        },
+        {
+          "doc": "",
+          "name": "WrongDeliveryStatus",
+          "value": 81
+        },
+        {
+          "doc": "",
+          "name": "DeliveryUnresolved",
+          "value": 82
+        },
+        {
+          "doc": "",
+          "name": "InvalidQuantities",
+          "value": 83
+        },
+        {
+          "doc": "",
+          "name": "InspectionStillOpen",
+          "value": 84
+        },
+        {
+          "doc": "",
+          "name": "ContestWindowClosed",
+          "value": 85
+        },
+        {
+          "doc": "",
+          "name": "ArbiterMismatch",
+          "value": 86
+        }
+      ]
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoClosed",
+      "prefix_topics": [
+        "po_closed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "released",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::Refunded",
+      "prefix_topics": [
+        "refunded"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "spent",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::ConfigSet",
+      "prefix_topics": [
+        "config_set"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "inspection_secs",
+          "type": "u64",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "contest_secs",
+          "type": "u64",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::Deposited",
+      "prefix_topics": [
+        "deposited"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "unallocated",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::FrozenSet",
+      "prefix_topics": [
+        "frozen_set"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "frozen",
+          "type": "bool",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::MemberSet",
+      "prefix_topics": [
+        "member_set"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "member",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "roles",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PayoutSet",
+      "prefix_topics": [
+        "payout_set"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "payout",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::Withdrawn",
+      "prefix_topics": [
+        "withdrawn"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "withdrawal_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "unallocated",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoApproved",
+      "prefix_topics": [
+        "po_approved"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoRejected",
+      "prefix_topics": [
+        "po_rejected"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoReserved",
+      "prefix_topics": [
+        "po_reserved"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::Reconciled",
+      "prefix_topics": [
+        "reconciled"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "surplus",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "unallocated",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PaymentMade",
+      "prefix_topics": [
+        "payment_made"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "Delivery this payment is for.",
+          "name": "number",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "spent",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoCancelled",
+      "prefix_topics": [
+        "po_cancelled"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "released",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoSubmitted",
+      "prefix_topics": [
+        "po_submitted"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "requester",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "seller",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "total",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::BudgetChanged",
+      "prefix_topics": [
+        "budget_changed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "allocated",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "available",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "reserved",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "spent",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "active",
+          "type": "bool",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::BudgetCreated",
+      "prefix_topics": [
+        "budget_created"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "budget_id",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "name_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DisputeDropped",
+      "prefix_topics": [
+        "dispute_dropped"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::OrgInitialized",
+      "prefix_topics": [
+        "org_initialized"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::PoAcknowledged",
+      "prefix_topics": [
+        "po_acknowledged"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::ArbiterProposed",
+      "prefix_topics": [
+        "arbiter_proposed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::ArbiterReplaced",
+      "prefix_topics": [
+        "arbiter_replaced"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "arbiter",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "Admin accepted more of an escalated claim. Final if every line equals its claim.",
+      "lib": "",
+      "name": "::proviso_org::events::AcceptanceRaised",
+      "prefix_topics": [
+        "acceptance_raised"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "Total accepted per line for this delivery, not the increase.",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DeadlineExtended",
+      "prefix_topics": [
+        "deadline_extended"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "deadline",
+          "type": "u64",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DeliveryResolved",
+      "prefix_topics": [
+        "delivery_resolved"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "Total accepted per line for this delivery, not the increase.",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DeliveryReviewed",
+      "prefix_topics": [
+        "delivery_reviewed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "Total accepted per line for this delivery, not the increase.",
+          "name": "accepted",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DeliveryEscalated",
+      "prefix_topics": [
+        "delivery_escalated"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::DeliverySubmitted",
+      "prefix_topics": [
+        "delivery_submitted"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "number",
+          "type": "u32",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "claimed",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "evidence_hash",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::ReceiverReassigned",
+      "prefix_topics": [
+        "receiver_reassigned"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "po_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "receiver",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::events::WithdrawalRequested",
+      "prefix_topics": [
+        "withdrawal_requested"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "withdrawal_id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::proviso_org::storage::DataKey",
+      "cases": [
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "Config"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "Treasury"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "AdminCount"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "NextBudgetId"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "NextPoId"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "NextWithdrawalId"
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Member",
+            "type": [
+              "address"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Budget",
+            "type": [
+              "u32"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Po",
+            "type": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "(order ID, delivery number)",
+            "name": "Delivery",
+            "type": [
+              "u64",
+              "u32"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Withdrawal",
+            "type": [
+              "u64"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "Contract executable used for creating a new contract and used in\\n`CreateContractHostFnContext`.",
+      "lib": "",
+      "name": "::soroban_sdk::ContractExecutable",
+      "cases": [
+        {
+          "tuple_v0": {
+            "doc": "Executable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.",
+            "name": "Wasm",
+            "type": [
+              {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Executable reference via a persistent storage entry owned by this contract or another contract.",
+            "name": "ExternalRef",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::ContractExecutableRef"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Executable referenced via a persistent storage entry owned by a contract,\\neither this contract or another contract.\\n\\nThe persistent storage entry owned by the `owner` has the `tag` as its key.",
+      "lib": "",
+      "name": "::soroban_sdk::ContractExecutableRef",
+      "fields": [
+        {
+          "doc": "",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "tag",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "Context of a single authorized call performed by an address.\\n\\nCustom account contracts that implement `__check_auth` special function\\nreceive a list of `Context` values corresponding to all the calls that\\nneed to be authorized.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::Context",
+      "cases": [
+        {
+          "tuple_v0": {
+            "doc": "Contract invocation.",
+            "name": "Contract",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::ContractContext"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Contract that has a constructor with no arguments is created.",
+            "name": "CreateContractHostFn",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::CreateContractHostFnContext"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Contract that has a constructor with 1 or more arguments is created.",
+            "name": "CreateContractWithCtorHostFn",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::CreateContractWithConstructorHostFnContext"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Authorization context of a single contract call.\\n\\nThis struct corresponds to a `require_auth_for_args` call for an address\\nfrom `contract` function with `fn_name` name and `args` arguments.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::ContractContext",
+      "fields": [
+        {
+          "doc": "",
+          "name": "args",
+          "type": {
+            "vec": {
+              "element_type": "val"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "contract",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "fn_name",
+          "type": "symbol"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Value of contract node in InvokerContractAuthEntry tree.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::SubContractInvocation",
+      "fields": [
+        {
+          "doc": "",
+          "name": "context",
+          "type": {
+            "udt": {
+              "name": "::soroban_sdk::auth::ContractContext"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "sub_invocations",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "::soroban_sdk::auth::InvokerContractAuthEntry"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "A node in the tree of authorizations performed on behalf of the current\\ncontract as invoker of the contracts deeper in the call stack.\\n\\nThis is used as an argument of `authorize_as_current_contract` host function.\\n\\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\\ncurrent contract.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::InvokerContractAuthEntry",
+      "cases": [
+        {
+          "tuple_v0": {
+            "doc": "Invoke a contract.",
+            "name": "Contract",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::SubContractInvocation"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Create a contract passing 0 arguments to constructor.",
+            "name": "CreateContractHostFn",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::CreateContractHostFnContext"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Create a contract passing 0 or more arguments to constructor.",
+            "name": "CreateContractWithCtorHostFn",
+            "type": [
+              {
+                "udt": {
+                  "name": "::soroban_sdk::auth::CreateContractWithConstructorHostFnContext"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Authorization context for `create_contract` host function that creates a\\nnew contract on behalf of authorizer address.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::CreateContractHostFnContext",
+      "fields": [
+        {
+          "doc": "",
+          "name": "executable",
+          "type": {
+            "udt": {
+              "name": "::soroban_sdk::ContractExecutable"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "salt",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Authorization context for `create_contract` host function that creates a\\nnew contract on behalf of authorizer address.\\nThis is the same as `CreateContractHostFnContext`, but also has\\ncontract constructor arguments.",
+      "lib": "",
+      "name": "::soroban_sdk::auth::CreateContractWithConstructorHostFnContext",
+      "fields": [
+        {
+          "doc": "",
+          "name": "constructor_args",
+          "type": {
+            "vec": {
+              "element_type": "val"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "executable",
+          "type": {
+            "udt": {
+              "name": "::soroban_sdk::ContractExecutable"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "salt",
+          "type": {
+            "bytes_n": {
+              "n": 32
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "::soroban_sdk::address::Executable",
+      "cases": [
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Wasm",
+            "type": [
+              {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            ]
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "StellarAsset"
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "Account"
+          }
+        }
+      ]
+    }
+  }
+]
